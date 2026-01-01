@@ -1,0 +1,81 @@
+<!DOCTYPE html> 
+<html > 
+<head> 
+    <title>Form Validation</title> 
+</head> 
+<body> 
+    <h2>Form Validation</h2> 
+    <form name="form" action="" method="POST" onsubmit="return validateForm()"> 
+        <table> 
+            <tr> 
+                <th>Name</th> 
+                <td><input type="text" name="fname"></td> 
+            </tr> 
+            <tr> 
+                <th>Email</th> 
+                <td><input type="email" name="email"></td> 
+            </tr> 
+            <tr> 
+                <th>Mob NO</th> 
+                <td><input type="tel" name="mob"></td> 
+            </tr> 
+            <tr> 
+                <th>Username</th> 
+                <td><input type="text" name="user"></td> 
+            </tr> 
+            <tr> 
+                <th>Password</th> 
+                <td><input type="password" name="passcode"></td> 
+            </tr> 
+ 
+ 
+            <tr class="center"> 
+                <th colspan="2"><input type="submit" value="Submit"></th> 
+            </tr> 
+        </table> 
+    </form> 
+ 
+    <script> 
+        function validateForm() { 
+            var fname = document.form.fname.value; 
+            var mob = document.form.mob.value; 
+            var user = document.form.user.value; 
+            var passcode = document.form.passcode.value; 
+            var re = /^(?=.*\d)(?=.*[!@#$%^&*])(?=.*[a-z])(?=.*[A-Z]).{8,}$/; 
+            var ren = /[0-9!@#$%^&*]/ 
+ 
+            if (fname === "") { 
+                alert("Enter First Name!!"); 
+                document.form.fname.focus(); 
+                return false; 
+            } else if (ren.test(fname)) { 
+                alert("Enter Valid Name!!"); 
+                document.form.fname.focus(); 
+                return false; 
+            } 
+ 
+            if (mob === "") { 
+                alert("Enter Mobile number"); 
+                return false; 
+            } else if (isNaN(mob) || mob.length !== 10) { 
+                alert("Enter valid Mobile number with 10 digits"); 
+                return false; 
+            } 
+            if (user === "") { 
+                alert("Enter User Name!!"); 
+                document.form.user.focus(); 
+20 
+ 
+                return false; 
+            } 
+            if (passcode === "" || passcode.length < 8 || !re.test(passcode)) { 
+                alert("Enter a minimum 8-digit password with at least one lowercase, uppercase, 
+digit, and special character"); 
+                document.form.passcode.focus(); 
+                return false; 
+            } 
+            return true; 
+        } 
+    </script> 
+</body> 
+</html>

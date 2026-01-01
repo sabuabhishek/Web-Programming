@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Palindrome Checker</title>
+</head>
+<body>
+<h2>Palindrome Checker</h2>
+
+<form method="post" action="">
+<label for="inputString">Enter a string:</label>
+<input type="text" name="inputString" id="inputString" required>
+<button type="submit">Check Palindrome</button>
+</form>
+<?php
+if ($_SERVER["REQUEST_METHOD"] == "POST") {
+$inputString = $_POST["inputString"]; function isPalindrome($str) {
+$cleanedStr = strtolower(str_replace(' ', '', $str)); return $cleanedStr === strrev($cleanedStr);
+}
+if (isPalindrome($inputString)) {
+echo "<p>$inputString is a palindrome.</p>";
+} else {
+echo "<p>$inputString is not a palindrome.</p>";
+}
+}
+?>
+</body>
+</html>
